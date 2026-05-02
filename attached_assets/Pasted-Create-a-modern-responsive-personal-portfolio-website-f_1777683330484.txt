@@ -1,0 +1,158 @@
+Create a modern, responsive personal portfolio website for a Flutter developer.
+
+## 🎯 Goal:
+
+Build a visually impressive, professional portfolio website that showcases projects, skills, and experience in a clean and modern UI.
+
+---
+
+## 👤 About Me:
+
+* Name: Ahmed
+* Role: Flutter Developer & Computer Science Student
+* Bio: Passionate about building mobile applications using Flutter, Firebase, and Python. Continuously improving my skills and building real-world projects.
+* Goal: Become a professional Mobile Developer and Software Engineer
+
+---
+
+## 🧩 Sections Required:
+
+### 1. Hero Section:
+
+* Full screen landing section
+* Name + Title
+* Short tagline
+* Animated typing effect
+* Buttons:
+
+  * View Projects
+  * Contact Me
+* Background animation (gradient or particles)
+
+---
+
+### 2. About Section:
+
+* Profile image/avatar
+* Short paragraph
+* Highlight:
+
+  * Flutter
+  * Firebase
+  * Python
+
+---
+
+### 3. Skills Section:
+
+* Display skills as:
+
+  * Animated progress bars OR
+  * Glassmorphism cards
+
+Skills:
+
+* Flutter
+* Dart
+* Firebase
+* REST APIs
+* Git & GitHub
+* UI/UX basics
+
+---
+
+### 4. Projects Section:
+
+Display cards for projects:
+
+Project example:
+
+* WiFi Usage Tracker App
+* Chat App (Flutter + Firebase)
+
+Each card:
+
+* Image / mockup
+* Description
+* Tech stack
+* Buttons:
+
+  * Live Demo
+  * GitHub
+
+---
+
+### 5. Experience / Education:
+
+* Timeline style
+* Computer Science student
+* Any internships or training (GDG, etc.)
+
+---
+
+### 6. Contact Section:
+
+* Contact form (Name, Email, Message)
+* Social links:
+
+  * GitHub
+  * LinkedIn
+
+---
+
+## 🎨 UI/UX Requirements:
+
+* Modern design (glassmorphism / neumorphism)
+* Smooth animations (Framer Motion or CSS animations)
+* Dark mode by default
+* Mobile responsive
+* Clean typography
+* Gradient colors (blue / purple theme)
+
+---
+
+## ⚙️ Tech Stack:
+
+Use one of the following:
+
+* React + Tailwind CSS (preferred)
+  OR
+* Next.js + Tailwind
+
+---
+
+## ✨ Extra Features:
+
+* Scroll animations
+* Hover effects
+* Section transitions
+* Loading animation
+* Sticky navbar
+* Download CV button
+
+---
+
+## 📁 Structure:
+
+* Organized components
+* Reusable UI components
+* Clean folder structure
+
+---
+
+## 🚀 Deliverables:
+
+* Full working website
+* Clean code
+* Ready to deploy (Vercel / Netlify)
+* Replace placeholder content with realistic data
+
+---
+
+## ⚠️ Important:
+
+Make the design look premium, not basic.
+Avoid simple templates.
+Focus on animations and user experience.
+
+---
