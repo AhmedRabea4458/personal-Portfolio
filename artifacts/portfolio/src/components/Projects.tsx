@@ -13,6 +13,7 @@ type Project = {
   tags: TagDef[];
   gradient: string;
   githubLink: string;
+  demoLink: string;
 };
 
 const projects: Project[] = [
@@ -27,7 +28,8 @@ const projects: Project[] = [
       { label: "REST API", icon: Network, color: "text-primary" },
     ],
     gradient: "from-blue-600 to-cyan-500",
-    githubLink: "https://github.com/AhmedRabea4458",
+    githubLink: "https://github.com/AhmedRabea4458/FoodApp",
+    demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-riverpod-mvvm-activity-7414607003710627840-t7WT",
   },
   {
     title: "E-commerce App",
@@ -40,7 +42,8 @@ const projects: Project[] = [
       { label: "Bloc/Cubit", icon: Layers, color: "text-[#7C3AED]" },
     ],
     gradient: "from-violet-600 to-fuchsia-500",
-    githubLink: "https://github.com/AhmedRabea4458",
+    githubLink: "https://github.com/AhmedRabea4458/Ecommerce_app",
+    demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-ecommerce-mobiledevelopment-activity-7407539410470285312-3d12",
   },
 ];
 
@@ -100,16 +103,25 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="flex gap-4 mt-auto">
-                  <Button
-                    asChild
-                    className="flex-1 bg-white/10 hover:bg-primary/20 text-white border border-white/10 hover:border-primary/50 transition-colors"
+                <div className="flex flex-col sm:flex-row gap-3 mt-auto pt-2">
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noreferrer"
                     data-testid={`btn-github-${idx}`}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 hover:border-white/40 transition-all duration-200 font-medium text-sm hover:-translate-y-0.5"
                   >
-                    <a href={project.githubLink} target="_blank" rel="noreferrer">
-                      <Github size={16} className="mr-2" /> View on GitHub
-                    </a>
-                  </Button>
+                    <Github size={16} /> View on GitHub
+                  </a>
+                  <a
+                    href={project.demoLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-testid={`btn-demo-${idx}`}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white border-0 transition-all duration-200 font-medium text-sm hover:-translate-y-0.5 shadow-lg shadow-primary/20"
+                  >
+                    <ExternalLink size={16} /> View Demo
+                  </a>
                 </div>
               </div>
             </motion.div>
