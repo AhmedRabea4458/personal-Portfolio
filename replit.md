@@ -1,27 +1,61 @@
-# Workspace
+# Ahmed Rabea Portfolio
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+Standalone React + Vite portfolio website. No monorepo, no backend. Runs with plain `npm`.
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
+- **Framework**: React 18 + Vite 5
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Animation**: Framer Motion
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Icons**: lucide-react, react-icons
+- **Package manager**: npm
 - **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+
+## Project Structure
+
+```
+/
+├── src/
+│   ├── components/         # Page sections (Navbar, Hero, About, Skills, Projects, Timeline, Contact, Footer)
+│   ├── components/ui/      # shadcn/ui primitives
+│   ├── pages/              # Home.tsx, not-found.tsx
+│   ├── hooks/              # use-mobile, use-toast
+│   ├── lib/                # utils (cn helper)
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css           # Tailwind v4 CSS-first config + custom theme
+├── public/
+│   ├── AhmedRabea_CV.pdf   # CV download
+│   ├── food-app-preview.png
+│   ├── ecommerce-app-preview.png
+│   ├── profile.png         # Profile photo
+│   └── favicon.svg
+├── index.html
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+```
 
 ## Key Commands
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+- `npm run dev` — start dev server (port 8081)
+- `npm run build` — production build → `dist/`
+- `npm run preview` — preview production build
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+## Deployment (Vercel)
+
+- No special config needed — Vite builds to `dist/`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm install`
+
+## Portfolio Content
+
+- **Owner**: Ahmed Rabea Mohamed — Flutter Developer & CS student
+- **Sections**: Navbar, Hero, About, Skills, Projects, Timeline (Experience), Contact, Footer
+- **Projects**: Food Delivery App (Flutter + Riverpod), E-commerce App (Flutter + Firebase + Bloc)
+- **Contact**: aarr882004@gmail.com | GitHub: AhmedRabea4458 | LinkedIn: ahmedrabea886
+- **CV**: `/AhmedRabea_CV.pdf` (Download CV button in Navbar + Hero)
