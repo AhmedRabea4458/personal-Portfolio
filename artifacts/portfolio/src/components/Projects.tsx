@@ -44,6 +44,7 @@ const projects: Project[] = [
       { label: "Bloc/Cubit", icon: Layers, color: "text-[#7C3AED]" },
     ],
     gradient: "from-violet-600 to-fuchsia-500",
+    image: "/ecommerce-app-preview.png",
     githubLink: "https://github.com/AhmedRabea4458/Ecommerce_app",
     demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-ecommerce-mobiledevelopment-activity-7407539410470285312-3d12",
   },
