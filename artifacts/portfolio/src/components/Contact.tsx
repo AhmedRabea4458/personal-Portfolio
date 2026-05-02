@@ -18,35 +18,51 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const contactLinks = [
+  {
+    href: "mailto:aarr882004@gmail.com",
+    icon: Mail,
+    label: "Email",
+    value: "aarr882004@gmail.com",
+  },
+  {
+    href: "https://github.com/AhmedRabea4458",
+    icon: Github,
+    label: "GitHub",
+    value: "AhmedRabea4458",
+  },
+  {
+    href: "https://www.linkedin.com/in/ahmedrabea886/",
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "ahmedrabea886",
+  },
+];
+
 export default function Contact() {
   const { toast } = useToast();
-  
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", message: "" },
   });
 
-  const onSubmit = (data: FormValues) => {
-    // Simulate API call
+  const onSubmit = (_data: FormValues) => {
     setTimeout(() => {
       toast({
         title: "Message sent!",
         description: "Thanks for reaching out. I'll get back to you soon.",
       });
       form.reset();
-    }, 1000);
+    }, 800);
   };
 
   return (
     <section id="contact" className="py-24 relative">
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent to-primary/5 pointer-events-none"></div>
-      
+
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -57,6 +73,9 @@ export default function Contact() {
             Let's Work Together
             <span className="absolute -bottom-2 left-1/4 w-1/2 h-1 bg-gradient-to-r from-primary to-accent rounded-full"></span>
           </h2>
+          <p className="text-muted-foreground mt-6 max-w-xl mx-auto">
+            Open to new opportunities, collaborations, and freelance projects. Let's build something great.
+          </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16">
@@ -68,39 +87,28 @@ export default function Contact() {
           >
             <h3 className="text-2xl font-display font-bold text-white mb-6">Get in Touch</h3>
             <p className="text-muted-foreground mb-10 leading-relaxed text-lg">
-              I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+              I'm currently open to new opportunities. Whether you have a question, a project idea, or just want to say hi — I'll get back to you as soon as possible.
             </p>
 
-            <div className="space-y-6">
-              <a href="mailto:contact@ahmedrabea.com" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-card border border-white/10 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all">
-                  <Mail className="text-muted-foreground group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <p className="text-white font-medium">contact@ahmedrabea.com</p>
-                </div>
-              </a>
-              
-              <a href="https://github.com/Ahmed-Rabea" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-card border border-white/10 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all">
-                  <Github className="text-muted-foreground group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">GitHub</p>
-                  <p className="text-white font-medium">Ahmed-Rabea</p>
-                </div>
-              </a>
-
-              <a href="https://linkedin.com/in/ahmed-rabea" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-xl bg-card border border-white/10 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all">
-                  <Linkedin className="text-muted-foreground group-hover:text-white transition-colors" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">LinkedIn</p>
-                  <p className="text-white font-medium">ahmed-rabea</p>
-                </div>
-              </a>
+            <div className="space-y-5">
+              {contactLinks.map((link, idx) => (
+                <a
+                  key={idx}
+                  href={link.href}
+                  target={link.href.startsWith('mailto') ? undefined : "_blank"}
+                  rel="noreferrer"
+                  className="flex items-center gap-4 group"
+                  data-testid={`link-${link.label.toLowerCase()}`}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-card border border-white/10 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all">
+                    <link.icon size={20} className="text-muted-foreground group-hover:text-white transition-colors" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">{link.label}</p>
+                    <p className="text-white font-medium">{link.value}</p>
+                  </div>
+                </a>
+              ))}
             </div>
           </motion.div>
 
@@ -120,9 +128,9 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="text-white">Name</FormLabel>
                         <FormControl>
-                          <Input 
-                            placeholder="John Doe" 
-                            {...field} 
+                          <Input
+                            placeholder="Your name"
+                            {...field}
                             className="bg-background/50 border-white/10 focus-visible:ring-primary text-white placeholder:text-muted-foreground/50 h-12"
                             data-testid="input-name"
                           />
@@ -138,9 +146,9 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="text-white">Email</FormLabel>
                         <FormControl>
-                          <Input 
-                            placeholder="john@example.com" 
-                            {...field} 
+                          <Input
+                            placeholder="your@email.com"
+                            {...field}
                             className="bg-background/50 border-white/10 focus-visible:ring-primary text-white placeholder:text-muted-foreground/50 h-12"
                             data-testid="input-email"
                           />
@@ -156,10 +164,10 @@ export default function Contact() {
                       <FormItem>
                         <FormLabel className="text-white">Message</FormLabel>
                         <FormControl>
-                          <Textarea 
-                            placeholder="How can I help you?" 
+                          <Textarea
+                            placeholder="What can I help you with?"
                             className="bg-background/50 border-white/10 focus-visible:ring-primary text-white placeholder:text-muted-foreground/50 resize-none h-32"
-                            {...field} 
+                            {...field}
                             data-testid="input-message"
                           />
                         </FormControl>
@@ -167,17 +175,13 @@ export default function Contact() {
                       </FormItem>
                     )}
                   />
-                  <Button 
-                    type="submit" 
+                  <Button
+                    type="submit"
                     className="w-full h-12 bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white border-0 font-medium text-lg"
                     disabled={form.formState.isSubmitting}
                     data-testid="button-submit"
                   >
-                    {form.formState.isSubmitting ? (
-                      "Sending..."
-                    ) : (
-                      <>Send Message <Send className="ml-2 w-5 h-5" /></>
-                    )}
+                    {form.formState.isSubmitting ? "Sending..." : <><Send className="mr-2 w-5 h-5" /> Send Message</>}
                   </Button>
                 </form>
               </Form>

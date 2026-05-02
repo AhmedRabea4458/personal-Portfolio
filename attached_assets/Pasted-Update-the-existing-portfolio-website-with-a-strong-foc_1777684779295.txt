@@ -1,0 +1,165 @@
+Update the existing portfolio website with a strong focus on Flutter development only. Remove or minimize unrelated technologies and content.
+
+## 👤 Personal Information:
+
+* Name: Ahmed Rabea Mohamed
+* Title: Flutter Developer
+* Location: New Valley, Egypt
+* Phone: +201069163385
+* Email: [ahmedrabea0886@gmail.com](mailto:ahmedrabea0886@gmail.com)
+* LinkedIn: Insert actual LinkedIn profile link
+* GitHub: Insert actual GitHub profile link
+
+---
+
+## 🖼 Profile Image:
+
+* Add a professional profile image in Hero & About section
+* Circular avatar with soft shadow
+* Smooth animation (fade-in)
+* Optimized for mobile and desktop
+
+---
+
+## 🧠 About Me (Flutter-Focused):
+
+Flutter Developer specialized in building modern, scalable, and high-performance mobile applications using Flutter and Firebase.
+
+Experienced in state management (Cubit & Riverpod), RESTful API integration, and clean architecture principles.
+
+Passionate about creating real-world applications with clean code, smooth user experience, and modern UI design. Continuously learning and improving to become a professional mobile software engineer.
+
+---
+
+## 🎓 Education:
+
+* Bachelor of Computer and Information Science
+* Faculty of Computers and Information Science, Minia University
+* Duration: 09/2024 – 07/2028
+
+---
+
+## 💼 Experience:
+
+### Digital Egypt Pioneers Initiative (DEPI)
+
+* Duration: 11/2025 – Present
+
+Focus:
+
+* Improving problem-solving and technical skills
+* Learning modern software development practices
+* Strengthening analytical thinking
+
+---
+
+## 🎓 Training:
+
+### Flutter Mobile Development Training – ITI
+
+* Organization: Information Technology Institute (ITI)
+* Date: 07/2025
+
+---
+
+## 🚀 Flutter Projects:
+
+### 📱 Food Delivery Application
+
+* Built using Flutter and Riverpod
+* MVVM architecture
+* REST API integration
+* Responsive UI design
+* Optimized performance
+
+---
+
+### 🛒 E-commerce Application
+
+* Built using Flutter and Firebase
+* State management using Bloc/Cubit
+* Role-based system (Admin/User)
+* Scalable and clean architecture
+
+---
+
+### 💬 Chat Application (Optional if exists)
+
+* Real-time messaging using Firebase
+* Authentication (Email/Google)
+* Clean UI and responsive design
+
+---
+
+## 🏆 Achievement:
+
+### 🥇 Dev Arena Competition – 1st Place
+
+* Built a Flutter-based solution under time constraints
+* Worked in a team environment
+* Award: 10,000 EGP
+
+---
+
+## 🤝 Community:
+
+### Google Developer Groups (GDG) Minya
+
+* Technical Member
+* Supporting Flutter and developer events
+* Participating in knowledge sharing
+
+---
+
+## 🛠 Flutter Skills:
+
+### 💻 Core Skills:
+
+* Flutter & Dart
+* Firebase (Auth, Firestore)
+* REST APIs Integration
+* State Management (Cubit, Riverpod)
+* Clean Architecture
+* MVVM Pattern
+
+---
+
+### 🧰 Tools:
+
+* Git & GitHub
+* Postman
+* Android Studio
+* VS Code
+
+---
+
+
+
+---
+
+## 🎨 UI/UX Improvements:
+
+* Modern UI focused on mobile app style
+* Gradient colors (Flutter style theme)
+* Smooth animations
+* Interactive project cards
+* Clean spacing and typography
+
+---
+
+## 🚀 Extra Features:
+
+* Download CV button
+* Contact form
+* Project screenshots (mobile mockups)
+* Hover effects and transitions
+* Fully responsive design
+
+---
+
+## ⚠️ Important:
+
+* Focus ONLY on Flutter-related content
+* Remove unrelated technologies (like C++, general Java unless used in Flutter context)
+* Keep the portfolio clean, modern, and professional
+* Highlight Flutter projects as the main strength

@@ -2,31 +2,53 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SiFlutter, SiDart, SiFirebase } from 'react-icons/si';
+import { Network, Layers } from 'lucide-react';
 
-const projects = [
+type TagDef = { label: string; icon: React.ElementType; color: string };
+
+type Project = {
+  title: string;
+  description: string;
+  tags: TagDef[];
+  gradient: string;
+  githubLink: string;
+};
+
+const projects: Project[] = [
   {
-    title: "WiFi Usage Tracker",
-    description: "A mobile application that monitors and analyzes WiFi data consumption in real-time, giving users detailed insights into their network usage patterns.",
-    tags: ["Flutter", "Dart", "Provider", "Android"],
+    title: "Food Delivery App",
+    description:
+      "A full-featured food delivery application built with Flutter using MVVM architecture and Riverpod for state management. Integrated REST APIs for dynamic data and optimized UI performance for a seamless user experience.",
+    tags: [
+      { label: "Flutter", icon: SiFlutter, color: "text-[#02569B]" },
+      { label: "Dart", icon: SiDart, color: "text-[#0175C2]" },
+      { label: "Riverpod", icon: Layers, color: "text-[#06B6D4]" },
+      { label: "REST API", icon: Network, color: "text-primary" },
+    ],
     gradient: "from-blue-600 to-cyan-500",
-    demoLink: "#",
-    githubLink: "#"
+    githubLink: "https://github.com/AhmedRabea4458",
   },
   {
-    title: "Chat App",
-    description: "A real-time messaging application with user authentication, private chats, and live updates — built with Flutter and Firebase.",
-    tags: ["Flutter", "Firebase", "Firestore", "Auth"],
+    title: "E-commerce App",
+    description:
+      "A scalable e-commerce mobile application with role-based functionality built using Flutter and Firebase. Implemented state management with Bloc/Cubit and structured the codebase using clean architecture patterns for long-term maintainability.",
+    tags: [
+      { label: "Flutter", icon: SiFlutter, color: "text-[#02569B]" },
+      { label: "Firebase", icon: SiFirebase, color: "text-[#FFCA28]" },
+      { label: "Firestore", icon: SiFirebase, color: "text-[#FFA000]" },
+      { label: "Bloc/Cubit", icon: Layers, color: "text-[#7C3AED]" },
+    ],
     gradient: "from-violet-600 to-fuchsia-500",
-    demoLink: "#",
-    githubLink: "#"
-  }
+    githubLink: "https://github.com/AhmedRabea4458",
+  },
 ];
 
 export default function Projects() {
   return (
     <section id="projects" className="py-24 relative">
       <div className="container mx-auto px-6 lg:px-12">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -37,11 +59,14 @@ export default function Projects() {
             Featured Projects
             <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-gradient-to-r from-primary to-accent rounded-full"></span>
           </h2>
+          <p className="text-muted-foreground mt-6 max-w-2xl">
+            Real-world applications built with clean code, scalable architecture, and attention to user experience.
+          </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
           {projects.map((project, idx) => (
-            <motion.div 
+            <motion.div
               key={idx}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -49,50 +74,41 @@ export default function Projects() {
               transition={{ duration: 0.5, delay: idx * 0.2 }}
               className="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-500 group flex flex-col h-full"
             >
-              {/* Project Header Banner */}
-              <div className={`h-48 w-full bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+              <div className={`h-44 w-full bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
                 <div className="absolute inset-0 bg-black/20 mix-blend-overlay"></div>
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150"></div>
-                
-                {/* Decorative floating elements in header */}
                 <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-black/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
-                
                 <h3 className="absolute bottom-6 left-6 text-3xl font-bold font-display text-white drop-shadow-md">
                   {project.title}
                 </h3>
               </div>
-              
-              {/* Project Content */}
+
               <div className="p-8 flex flex-col grow">
                 <p className="text-muted-foreground mb-6 leading-relaxed flex-grow">
                   {project.description}
                 </p>
-                
+
                 <div className="flex flex-wrap gap-2 mb-8">
                   {project.tags.map((tag, tIdx) => (
-                    <span 
-                      key={tIdx} 
-                      className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-medium text-white/80"
+                    <span
+                      key={tIdx}
+                      className="flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-medium text-white/80"
                     >
-                      {tag}
+                      <tag.icon size={12} className={tag.color} />
+                      {tag.label}
                     </span>
                   ))}
                 </div>
-                
+
                 <div className="flex gap-4 mt-auto">
-                  <Button 
+                  <Button
+                    asChild
                     className="flex-1 bg-white/10 hover:bg-primary/20 text-white border border-white/10 hover:border-primary/50 transition-colors"
-                    data-testid={`btn-demo-${idx}`}
-                  >
-                    <ExternalLink size={16} className="mr-2" /> View Demo
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    className="flex-1 bg-transparent border-white/20 text-white hover:bg-white/5"
                     data-testid={`btn-github-${idx}`}
                   >
-                    <Github size={16} className="mr-2" /> GitHub
+                    <a href={project.githubLink} target="_blank" rel="noreferrer">
+                      <Github size={16} className="mr-2" /> View on GitHub
+                    </a>
                   </Button>
                 </div>
               </div>

@@ -1,0 +1,75 @@
+Update my portfolio website content and structure to make it more professional and aligned with my real experience as a Flutter Developer.
+
+Changes Required:
+
+1. Header Section:
+
+* Name: Ahmed Rabea
+* Title: Flutter Developer
+* Tagline: Building high-performance cross-platform mobile apps with clean architecture and Firebase integration.
+
+2. About Me Section:
+   Rewrite it professionally based on:
+
+* I am a Flutter Developer and Computer Science student.
+* I build scalable mobile apps using clean architecture.
+* I have experience with Firebase, REST APIs, and state management (Cubit, Riverpod).
+* I focus on performance, UI/UX, and real-world solutions.
+
+3. Projects Section (IMPORTANT):
+
+Project 1:
+Title: Food Delivery App
+Description:
+A full-featured food delivery application built with Flutter using MVVM architecture and Riverpod for state management. Integrated REST APIs for dynamic data and optimized UI performance.
+Technologies:
+Flutter, Dart, Riverpod, REST API
+
+Project 2:
+Title: E-commerce App
+Description:
+A scalable e-commerce mobile application with role-based functionality, built using Flutter and Firebase. Implemented state management using Bloc/Cubit and structured architecture.
+Technologies:
+Flutter, Firebase, Firestore, Bloc/Cubit
+
+4. Remove:
+
+* WiFi Usage Tracker project completely
+* Any fake or placeholder content
+* Any incomplete or irrelevant descriptions
+
+5. Skills Section:
+   Organize skills into:
+
+* Mobile Development: Flutter, Dart
+* Backend & Services: Firebase, REST APIs
+* State Management: Cubit, Riverpod
+* Programming: Python, Java, C++
+* Tools: Git, GitHub, Postman, VS Code
+
+6. Experience Section:
+   Add:
+
+* GDG Minya – Technical Member
+* Digital Egypt Pioneers Initiative (DEPI) – Data Analysis Track
+
+7. Contact Section:
+   Update with:
+
+* Email: [aarr882004@gmail.com](mailto:aarr882004@gmail.com)
+* GitHub: https://github.com/AhmedRabea4458
+* LinkedIn: https://www.linkedin.com/in/ahmedrabea886/
+
+8. UI Improvements:
+
+* Clean modern UI
+* Card-based project layout
+* Add "View Project" and "GitHub" buttons
+* Add icons for technologies
+
+9. Important:
+
+* Do NOT add any fake projects
+* Do NOT include WiFi Usage Tracker
+
+Make the portfolio clean, professional, and suitable for job applications.

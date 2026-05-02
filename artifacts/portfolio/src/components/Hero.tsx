@@ -4,7 +4,7 @@ import { Github, Linkedin, ArrowRight, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SiFlutter, SiFirebase, SiDart } from 'react-icons/si';
 // @ts-ignore
-import profileImg from '@assets/image_1777683346324.png';
+import profileImg from '@assets/image_1777716264611.png';
 
 const titles = ["Flutter Developer", "Mobile App Engineer", "CS Student", "Firebase Enthusiast"];
 
