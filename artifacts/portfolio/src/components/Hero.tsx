@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, ArrowRight, Download } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { SiFlutter, SiFirebase, SiDart } from 'react-icons/si';
 // @ts-ignore
@@ -102,6 +103,16 @@ export default function Hero() {
               >
                 Contact Me
               </Button>
+              <a
+                href="/AhmedRabea_CV.pdf"
+                target="_blank"
+                rel="noreferrer"
+                download="AhmedRabea_CV.pdf"
+                data-testid="btn-download-cv"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/25 bg-white/5 hover:bg-white/10 hover:border-white/40 text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Download className="h-4 w-4" /> Download CV
+              </a>
             </div>
             
             <div className="flex items-center gap-4 mt-6">

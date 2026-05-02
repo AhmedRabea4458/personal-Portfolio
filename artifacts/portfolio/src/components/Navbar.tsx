@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navLinks = [
@@ -64,12 +64,16 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Button 
-            className="border-gradient bg-transparent hover:bg-white/5 text-white"
+          <a
+            href="/AhmedRabea_CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            download="AhmedRabea_CV.pdf"
             data-testid="button-download-cv"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-accent hover:opacity-90 text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 shadow-md shadow-primary/20"
           >
-            Download CV
-          </Button>
+            <Download size={15} /> Download CV
+          </a>
         </nav>
 
         {/* Mobile Toggle */}
@@ -104,9 +108,15 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <Button className="w-full mt-4 bg-gradient-to-r from-primary to-accent text-white border-0">
-              Download CV
-            </Button>
+            <a
+              href="/AhmedRabea_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              download="AhmedRabea_CV.pdf"
+              className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-primary to-accent text-white text-sm font-medium"
+            >
+              <Download size={15} /> Download CV
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
