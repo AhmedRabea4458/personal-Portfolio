@@ -12,6 +12,7 @@ type Project = {
   description: string;
   tags: TagDef[];
   gradient: string;
+  image?: string;
   githubLink: string;
   demoLink: string;
 };
@@ -28,6 +29,7 @@ const projects: Project[] = [
       { label: "REST API", icon: Network, color: "text-primary" },
     ],
     gradient: "from-blue-600 to-cyan-500",
+    image: "/food-app-preview.png",
     githubLink: "https://github.com/AhmedRabea4458/FoodApp",
     demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-riverpod-mvvm-activity-7414607003710627840-t7WT",
   },
@@ -77,11 +79,24 @@ export default function Projects() {
               transition={{ duration: 0.5, delay: idx * 0.2 }}
               className="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-500 group flex flex-col h-full"
             >
-              <div className={`h-44 w-full bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
-                <div className="absolute inset-0 bg-black/20 mix-blend-overlay"></div>
-                <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-black/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
-                <h3 className="absolute bottom-6 left-6 text-3xl font-bold font-display text-white drop-shadow-md">
+              <div className={`h-56 w-full bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                {project.image ? (
+                  <>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                  </>
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-black/20 mix-blend-overlay"></div>
+                    <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div className="absolute -left-10 -bottom-10 w-32 h-32 bg-black/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+                  </>
+                )}
+                <h3 className="absolute bottom-5 left-6 text-2xl font-bold font-display text-white drop-shadow-lg">
                   {project.title}
                 </h3>
               </div>
