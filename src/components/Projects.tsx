@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SiFlutter, SiDart, SiFirebase } from 'react-icons/si';
+import { SiFlutter, SiDart, SiFirebase, SiCloudinary } from 'react-icons/si';
 import { Network, Layers } from 'lucide-react';
 
 type TagDef = { label: string; icon: React.ElementType; color: string };
@@ -47,6 +47,23 @@ const projects: Project[] = [
     image: "/ecommerce-app-preview.png",
     githubLink: "https://github.com/AhmedRabea4458/Ecommerce_app",
     demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-ecommerce-mobiledevelopment-activity-7407539410470285312-3d12",
+  },
+  {
+    title: "Radiology & Laboratory Management System",
+    description:
+      "A realtime hospital workflow management system built with Flutter and Firebase for handling radiology and laboratory operations between patients, doctors, and admins.",
+    tags: [
+      { label: "Flutter", icon: SiFlutter, color: "text-[#02569B]" },
+      { label: "Firebase", icon: SiFirebase, color: "text-[#FFCA28]" },
+      { label: "Firestore", icon: SiFirebase, color: "text-[#FFA000]" },
+      { label: "Cubit", icon: Layers, color: "text-[#7C3AED]" },
+      { label: "Clean Architecture", icon: Layers, color: "text-[#06B6D4]" },
+      { label: "Cloudinary", icon: SiCloudinary, color: "text-[#3448C5]" },
+    ],
+    gradient: "from-teal-600 to-emerald-500",
+    image: "/radiology-app-preview.png",
+    githubLink: "https://github.com/tahtawy1/radiology_and_lab_app",
+    demoLink: "https://www.linkedin.com/posts/ahmedrabea886_flutter-firebase-cleanarchitecture-ugcPost-7462662812176310272-Krsr/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFtq-RwBLyNLnBFzk7ZmWa37XXrEdyqxZiI",
   },
 ];
 
