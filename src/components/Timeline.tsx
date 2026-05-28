@@ -6,7 +6,7 @@ const timeline = [
   {
     id: 1,
     title: "Computer Science — Bachelor's Degree",
-    date: "2022 – Present",
+    date: "2024 – Present",
     company: "University",
     description: "Studying core CS fundamentals including algorithms, data structures, software engineering principles, and object-oriented programming.",
     icon: GraduationCap,
@@ -16,7 +16,7 @@ const timeline = [
   {
     id: 2,
     title: "Technical Member",
-    date: "2023 – Present",
+    date: "2025 – Present",
     company: "GDG Minya (Google Developer Groups)",
     description: "Active technical member in GDG Minya, contributing to Flutter workshops, knowledge-sharing sessions, and the local developer community.",
     icon: Rocket,
@@ -26,7 +26,7 @@ const timeline = [
   {
     id: 3,
     title: "Data Analysis Track",
-    date: "2024",
+    date: "2025",
     company: "Digital Egypt Pioneers Initiative (DEPI)",
     description: "Completed the Data Analysis track under the Egyptian government's DEPI initiative, gaining practical experience with data processing, analysis, and visualization tools.",
     icon: Users,
@@ -36,7 +36,7 @@ const timeline = [
   {
     id: 4,
     title: "Flutter Developer — Independent Projects",
-    date: "2022 – Present",
+    date: "2024 – Present",
     company: "Self-Directed",
     description: "Built production-grade Flutter applications using clean architecture, Cubit/Riverpod state management, Firebase, and REST API integration.",
     icon: Code,
