@@ -20,6 +20,7 @@ export interface ProjectCaseStudy {
   overview: string;
   architectureNotes?: string;
   roles?: string[];
+  features?: string[];
 }
 
 export interface Project {
@@ -58,9 +59,29 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
-        src: '/food-app-preview.png',
-        alt: 'Food Delivery App UI screens',
-        label: 'App Screens',
+        src: '/projects/food-home.jpg',
+        alt: 'Hungry? Food Delivery App home screen with search, categories, and burger menu',
+        label: 'Home',
+      },
+      {
+        src: '/projects/food-cart.jpg',
+        alt: 'Food Delivery App shopping cart with item quantities and checkout total',
+        label: 'Cart',
+      },
+      {
+        src: '/projects/food-order-history.jpg',
+        alt: 'Food Delivery App order history showing confirmed orders and totals',
+        label: 'Order History',
+      },
+      {
+        src: '/projects/food-profile.jpg',
+        alt: 'Food Delivery App user profile screen',
+        label: 'Profile',
+      },
+      {
+        src: '/projects/food-login.jpg',
+        alt: 'Hungry? Food Delivery App login screen',
+        label: 'Login',
       },
     ],
     gradient: 'from-blue-600 to-cyan-500',
@@ -86,6 +107,38 @@ export const projects: Project[] = [
       { label: 'Firebase', icon: SiFirebase, color: 'text-[#FFCA28]' },
       { label: 'Firestore', icon: SiFirebase, color: 'text-[#FFA000]' },
       { label: 'Bloc/Cubit', icon: Layers, color: 'text-[#7C3AED]' },
+    ],
+    screenshots: [
+      {
+        src: '/projects/ecommerce-home-dark.jpg',
+        alt: 'MobiTech E-commerce App dark mode home screen with product search and categories',
+        label: 'Home',
+      },
+      {
+        src: '/projects/ecommerce-cart-dark.jpg',
+        alt: 'MobiTech E-commerce App dark mode shopping cart and payment summary',
+        label: 'Cart',
+      },
+      {
+        src: '/projects/ecommerce-my-products.jpg',
+        alt: 'MobiTech Admin My Products management screen',
+        label: 'My Products',
+      },
+      {
+        src: '/projects/ecommerce-add-product.jpg',
+        alt: 'MobiTech Admin Add Product creation form',
+        label: 'Add Product',
+      },
+      {
+        src: '/projects/ecommerce-login.png',
+        alt: 'MobiTech E-commerce App login screen',
+        label: 'Login',
+      },
+      {
+        src: '/projects/ecommerce-profile.jpg',
+        alt: 'MobiTech E-commerce App profile and settings screen',
+        label: 'Profile',
+      },
     ],
     gradient: 'from-violet-600 to-fuchsia-500',
     repositoryUrl: 'https://github.com/AhmedRabea4458/Ecommerce_app',
@@ -115,9 +168,29 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
-        src: '/radiology-app-preview.png',
-        alt: 'Radiology & Laboratory Management System screens',
-        label: 'App Screens',
+        src: '/projects/radiology-patient-dashboard.jpg',
+        alt: 'Patient dashboard showing appointment statistics and quick actions',
+        label: 'Patient Home',
+      },
+      {
+        src: '/projects/radiology-book-appointment.jpg',
+        alt: 'Book Appointment screen for selecting Radiology or Laboratory test type and date',
+        label: 'Book Appointment',
+      },
+      {
+        src: '/projects/radiology-my-appointments.jpg',
+        alt: 'My Appointments screen with status filters and approval tracking',
+        label: 'Appointments',
+      },
+      {
+        src: '/projects/radiology-doctor-dashboard.jpg',
+        alt: 'Doctor dashboard showing pending reviews and critical cases',
+        label: 'Doctor Home',
+      },
+      {
+        src: '/projects/radiology-queue-management.jpg',
+        alt: 'Queue Management screen for calling and serving patients',
+        label: 'Queue',
       },
     ],
     gradient: 'from-teal-600 to-emerald-500',
@@ -131,6 +204,67 @@ export const projects: Project[] = [
       architectureNotes:
         'Clean Architecture with Cubit state management, Firestore realtime data, and Cloudinary media storage.',
       roles: ['Patient', 'Doctor', 'Admin'],
+    },
+  },
+  {
+    id: 'wallety-shop',
+    title: 'Wallety Shop',
+    description:
+      'A Flutter application for managing a Vodafone Cash and InstaPay shop, supporting active shift tracking, multi-wallet balances, cash drawer accounting, deposit and withdrawal transactions, customer credit, and shift summaries.',
+    status: 'completed',
+    technologies: [
+      { label: 'Flutter', icon: SiFlutter, color: 'text-[#02569B]' },
+      { label: 'Dart', icon: SiDart, color: 'text-[#0175C2]' },
+    ],
+    screenshots: [
+      {
+        src: '/projects/wallety-dashboard.jpg',
+        alt: 'Wallety Shop Arabic RTL dashboard showing active shift and current wallet, InstaPay, and cash drawer balances',
+        label: 'Dashboard',
+      },
+      {
+        src: '/projects/wallety-wallets.jpg',
+        alt: 'Wallet management screen with cash drawer, active wallets, and archived tabs',
+        label: 'Wallets',
+      },
+      {
+        src: '/projects/wallety-add-transaction.jpg',
+        alt: 'Add transaction screen supporting deposit or withdrawal across Vodafone Cash and InstaPay',
+        label: 'New Transaction',
+      },
+      {
+        src: '/projects/wallety-transaction-details.jpg',
+        alt: 'Transaction fee, phone number, notes, timestamp, and credit toggle fields',
+        label: 'Fees & Credit',
+      },
+      {
+        src: '/projects/wallety-transactions-history.jpg',
+        alt: 'Transactions history with search and filters by type, provider, and date',
+        label: 'History',
+      },
+      {
+        src: '/projects/wallety-debts.jpg',
+        alt: 'Customer debts and shop payables ledger with call and message actions',
+        label: 'Debts',
+      },
+      {
+        src: '/projects/wallety-shift-details.jpg',
+        alt: 'Shift details summary with opening/closing cash drawer, wallet balances, and print option',
+        label: 'Shift Summary',
+      },
+    ],
+    gradient: 'from-cyan-600 to-indigo-500',
+    caseStudy: {
+      overview:
+        'An Arabic RTL Flutter application built for daily operations of a Vodafone Cash and InstaPay shop, tracking cash drawer balances, multiple wallets, transactions, customer credit, and shift closures.',
+      features: [
+        'Active shift tracking with opening and closing cash drawer reconciliation',
+        'Multi-wallet and InstaPay balance management with active and archived views',
+        'Deposit and withdrawal logging with commission and network fee fields',
+        'Searchable transaction history filtered by type, provider, and date',
+        'Customer credit and shop payables ledger with direct call and SMS actions',
+        'Printable shift summary covering drawer, wallet, InstaPay, and transaction totals',
+      ],
     },
   },
 ];

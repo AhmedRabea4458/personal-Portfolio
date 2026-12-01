@@ -77,6 +77,19 @@ export default function ProjectCaseStudyModal({
             </div>
           )}
 
+          {project.caseStudy?.features && project.caseStudy.features.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-2">
+                Key Features
+              </h4>
+              <ul className="space-y-1.5 text-sm text-muted-foreground list-disc list-inside">
+                {project.caseStudy.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {project.technologies.length > 0 && (
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white/80 mb-2">
