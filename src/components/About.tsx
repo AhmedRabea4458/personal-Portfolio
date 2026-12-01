@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SiFlutter, SiFirebase, SiPython } from 'react-icons/si';
-import { Layers, GitBranch } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 const highlights = [
   {

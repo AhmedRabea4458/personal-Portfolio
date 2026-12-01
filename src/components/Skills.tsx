@@ -1,18 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Network, Wrench } from 'lucide-react';
+import { Layers, Network } from 'lucide-react';
 import {
-  SiFlutter, SiDart, SiFirebase, SiGit, SiGithub,
-  SiPython, SiPostman, SiVscodium, SiCplusplus
+  SiFlutter,
+  SiDart,
+  SiFirebase,
+  SiGithub,
+  SiPython,
+  SiPostman,
+  SiCplusplus,
 } from 'react-icons/si';
 
 type SkillItem = {
   name: string;
   icon: React.ElementType;
-  level: string;
-  percent: number;
+  detail: string;
   color: string;
-  bg: string;
 };
 
 type SkillGroup = {
@@ -22,50 +25,50 @@ type SkillGroup = {
 
 const skillGroups: SkillGroup[] = [
   {
-    category: "Mobile Development",
+    category: 'Mobile Development',
     skills: [
-      { name: 'Flutter', icon: SiFlutter, level: 'Advanced', percent: 90, color: 'text-[#02569B]', bg: 'bg-[#02569B]' },
-      { name: 'Dart', icon: SiDart, level: 'Advanced', percent: 88, color: 'text-[#0175C2]', bg: 'bg-[#0175C2]' },
-    ]
+      { name: 'Flutter', icon: SiFlutter, detail: 'Cross-platform mobile UI & clean architecture', color: 'text-[#02569B]' },
+      { name: 'Dart', icon: SiDart, detail: 'Core application logic & async streams', color: 'text-[#0175C2]' },
+    ],
   },
   {
-    category: "Backend & Services",
+    category: 'Backend & Services',
     skills: [
-      { name: 'Firebase', icon: SiFirebase, level: 'Intermediate', percent: 78, color: 'text-[#FFCA28]', bg: 'bg-[#FFCA28]' },
-      { name: 'REST APIs', icon: Network, level: 'Intermediate', percent: 80, color: 'text-primary', bg: 'bg-primary' },
-    ]
+      { name: 'Firebase', icon: SiFirebase, detail: 'Authentication & Cloud Firestore', color: 'text-[#FFCA28]' },
+      { name: 'REST APIs', icon: Network, detail: 'Dynamic data fetching & JSON integration', color: 'text-primary' },
+    ],
   },
   {
-    category: "State Management",
+    category: 'State Management',
     skills: [
-      { name: 'Cubit / Bloc', icon: SiFlutter, level: 'Intermediate', percent: 75, color: 'text-[#7C3AED]', bg: 'bg-[#7C3AED]' },
-      { name: 'Riverpod', icon: SiFlutter, level: 'Intermediate', percent: 72, color: 'text-[#06B6D4]', bg: 'bg-[#06B6D4]' },
-    ]
+      { name: 'Cubit / Bloc', icon: Layers, detail: 'Predictable event & state flows', color: 'text-[#7C3AED]' },
+      { name: 'Riverpod', icon: Layers, detail: 'Modular MVVM state management', color: 'text-[#06B6D4]' },
+    ],
   },
   {
-    category: "Programming",
+    category: 'Programming',
     skills: [
-      { name: 'Python', icon: SiPython, level: 'Intermediate', percent: 70, color: 'text-[#3776AB]', bg: 'bg-[#3776AB]' },
-      { name: 'C++', icon: SiCplusplus, level: 'Intermediate', percent: 65, color: 'text-[#00599C]', bg: 'bg-[#00599C]' },
-    ]
+      { name: 'Python', icon: SiPython, detail: 'Problem solving & scripting', color: 'text-[#3776AB]' },
+      { name: 'C++', icon: SiCplusplus, detail: 'Data structures & algorithms', color: 'text-[#00599C]' },
+    ],
   },
   {
-    category: "Tools",
+    category: 'Tools',
     skills: [
-      { name: 'Git & GitHub', icon: SiGithub, level: 'Intermediate', percent: 78, color: 'text-white', bg: 'bg-white' },
-      { name: 'Postman', icon: SiPostman, level: 'Intermediate', percent: 72, color: 'text-[#FF6C37]', bg: 'bg-[#FF6C37]' },
-    ]
+      { name: 'Git & GitHub', icon: SiGithub, detail: 'Version control & collaboration', color: 'text-white' },
+      { name: 'Postman', icon: SiPostman, detail: 'API testing & endpoint inspection', color: 'text-[#FF6C37]' },
+    ],
   },
 ];
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } }
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
 export default function Skills() {
@@ -75,7 +78,7 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
@@ -84,13 +87,13 @@ export default function Skills() {
             <span className="absolute -bottom-2 left-1/4 w-1/2 h-1 bg-gradient-to-r from-primary to-accent rounded-full"></span>
           </h2>
           <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-            My toolkit for building modern mobile applications. Always learning, always building.
+            Core technologies and tools I use to build and ship Flutter mobile applications.
           </p>
         </motion.div>
 
         <div className="space-y-10">
           {skillGroups.map((group, gIdx) => (
-            <div key={gIdx}>
+            <div key={group.category}>
               <motion.h3
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -104,33 +107,21 @@ export default function Skills() {
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: '-100px' }}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               >
-                {group.skills.map((skill, idx) => (
+                {group.skills.map((skill) => (
                   <motion.div
-                    key={idx}
+                    key={skill.name}
                     variants={itemVariants}
-                    className="glass-card rounded-2xl p-5 border border-white/5 hover:border-primary/50 transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_0_30px_-5px_rgba(100,100,255,0.3)]"
+                    className="glass-card rounded-2xl p-5 border border-white/5 hover:border-primary/50 transition-all duration-300 group hover:-translate-y-0.5 flex items-center gap-4"
                   >
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-background/50 flex items-center justify-center shrink-0 border border-white/5 group-hover:scale-110 transition-transform">
-                        <skill.icon size={20} className={skill.color} />
-                      </div>
-                      <div>
-                        <h4 className="text-base font-semibold text-white">{skill.name}</h4>
-                        <span className="text-xs text-muted-foreground bg-white/5 px-2 py-0.5 rounded-md">{skill.level}</span>
-                      </div>
-                      <span className="ml-auto text-white font-medium text-sm">{skill.percent}%</span>
+                    <div className="w-11 h-11 rounded-xl bg-background/50 flex items-center justify-center shrink-0 border border-white/5 group-hover:scale-105 transition-transform">
+                      <skill.icon size={22} className={skill.color} />
                     </div>
-                    <div className="h-1.5 w-full bg-background rounded-full overflow-hidden border border-white/5">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.percent}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.2 + (idx * 0.1) }}
-                        className={`h-full ${skill.bg} rounded-full`}
-                      />
+                    <div className="min-w-0">
+                      <h4 className="text-base font-semibold text-white">{skill.name}</h4>
+                      <p className="text-xs text-muted-foreground mt-0.5">{skill.detail}</p>
                     </div>
                   </motion.div>
                 ))}

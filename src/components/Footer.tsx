@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="flex flex-col items-center">
           <div className="flex gap-4 mb-4">
             <a 
-              href="https://github.com/Ahmed-Rabea" 
+              href="https://github.com/AhmedRabea4458" 
               target="_blank" 
               rel="noreferrer"
               className="text-muted-foreground hover:text-white transition-colors hover:scale-110 transform duration-200"
@@ -27,7 +27,7 @@ export default function Footer() {
               <Github size={20} />
             </a>
             <a 
-              href="https://linkedin.com/in/ahmed-rabea" 
+              href="https://www.linkedin.com/in/ahmedrabea886/" 
               target="_blank" 
               rel="noreferrer"
               className="text-muted-foreground hover:text-white transition-colors hover:scale-110 transform duration-200"

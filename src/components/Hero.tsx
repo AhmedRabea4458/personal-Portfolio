@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { Github, Linkedin, ArrowRight, Download } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { SiFlutter, SiFirebase, SiDart } from 'react-icons/si';
-const profileImg = '/profile.png';
+const profileImg = '/profile.webp';
 
 const titles = ["Flutter Developer", "Mobile App Engineer", "CS Student", "Firebase Enthusiast"];
 
@@ -115,56 +114,28 @@ export default function Hero() {
             </div>
             
             <div className="flex items-center gap-4 mt-6">
-              <a href="https://github.com/Ahmed-Rabea" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-primary/50 transition-all hover:-translate-y-1">
+              <a href="https://github.com/AhmedRabea4458" target="_blank" rel="noreferrer" aria-label="GitHub" className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-primary/50 transition-all hover:-translate-y-1">
                 <Github size={20} />
               </a>
-              <a href="https://linkedin.com/in/ahmed-rabea" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-primary/50 transition-all hover:-translate-y-1">
+              <a href="https://www.linkedin.com/in/ahmedrabea886/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-primary/50 transition-all hover:-translate-y-1">
                 <Linkedin size={20} />
               </a>
             </div>
           </motion.div>
           
           {/* Visual Content */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
             className="relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 border-gradient animate-pulse-glow">
-              <div className="absolute inset-0 rounded-full overflow-hidden bg-card">
-                <img 
-                  src={profileImg} 
-                  alt="Ahmed Rabea" 
-                  className="w-full h-full object-cover object-center mix-blend-luminosity opacity-90"
-                />
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent mix-blend-overlay"></div>
-              </div>
-              
-              {/* Floating Badges */}
-              <motion.div 
-                animate={{ y: [0, -15, 0] }} 
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-10 -left-6 w-14 h-14 glass-card rounded-2xl flex items-center justify-center border border-white/20 shadow-2xl"
-              >
-                <SiFlutter size={28} className="text-[#02569B]" />
-              </motion.div>
-              
-              <motion.div 
-                animate={{ y: [0, 15, 0] }} 
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-10 -left-2 w-12 h-12 glass-card rounded-2xl flex items-center justify-center border border-white/20 shadow-2xl"
-              >
-                <SiDart size={24} className="text-[#0175C2]" />
-              </motion.div>
-              
-              <motion.div 
-                animate={{ y: [0, -10, 0] }} 
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="absolute top-1/2 -right-8 w-16 h-16 glass-card rounded-2xl flex items-center justify-center border border-white/20 shadow-2xl"
-              >
-                <SiFirebase size={32} className="text-[#FFCA28]" />
-              </motion.div>
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-card shadow-2xl">
+              <img
+                src={profileImg}
+                alt="Ahmed Rabea"
+                className="w-full h-full object-cover object-[50%_25%]"
+              />
             </div>
           </motion.div>
           

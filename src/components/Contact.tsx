@@ -39,6 +39,21 @@ const contactLinks = [
   },
 ];
 
+const CONTACT_EMAIL = "aarr882004@gmail.com";
+
+/**
+ * Contact transport abstraction.
+ * Currently uses a mailto: fallback; swap this body with a fetch() to Formspree
+ * or emailjs.send() without changing the form component.
+ */
+async function submitContactMessage(data: FormValues): Promise<void> {
+  const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+  const body = encodeURIComponent(
+    `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
+  );
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
 export default function Contact() {
   const { toast } = useToast();
 
@@ -47,14 +62,21 @@ export default function Contact() {
     defaultValues: { name: "", email: "", message: "" },
   });
 
-  const onSubmit = (_data: FormValues) => {
-    setTimeout(() => {
+  const onSubmit = async (data: FormValues) => {
+    try {
+      await submitContactMessage(data);
       toast({
-        title: "Message sent!",
-        description: "Thanks for reaching out. I'll get back to you soon.",
+        title: "Opening your email client",
+        description: `Your message is pre-filled for ${CONTACT_EMAIL}.`,
       });
       form.reset();
-    }, 800);
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Could not open email client",
+        description: `Please email me directly at ${CONTACT_EMAIL}.`,
+      });
+    }
   };
 
   return (
